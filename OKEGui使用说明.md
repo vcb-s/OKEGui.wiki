@@ -24,12 +24,13 @@ OKEGui每一批任务需要准备3个文件。这三个文件需要放在同一�
 vpy脚本文件指定了预处理方式。OKEGui要求vpy文件中含有两个固定的tag：
 
 `#OKE:INPUTFILE`\
-`a = "00000.m2ts"`
-
+`a = "00000.m2ts"`\
+`......`
 
 `#OKE:DEBUG`\
 `Debug = True`\
-`if Debug:`
+`if Debug:`\
+`......`
 
 第一个tag的作用是指定输入文件。接下来一行必须是 变量 = 文件名的格式。OKEGui会在批量处理任务的时候，自动替换文件名以生成不同的脚本。
 第二个tag的作用是关闭Debug flag。OKEGui会保证用于压制的脚本，Debug flag永远是None（无论你判断if Debug == True还是 Debug == 1/2/3，都会正确执行else: res = mvf.Depth(res, depth=10)语句）。
