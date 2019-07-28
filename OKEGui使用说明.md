@@ -40,3 +40,28 @@ vpy脚本文件指定了预处理方式。OKEGui要求vpy文件中含有两个�
 `#OKE:DEBUG`\
 `Debug = True`\
 `res.set_output()`
+
+### json文件
+安装包里有两个样例json文件以供参考。json文件里的项目有：
+* Version，固定写2即可。
+* ProjectName，自行填写。
+* EncoderType，必须写"x265"。
+* Encoder，填写编码器的完整名称。比如你使用的编码器是x265_10b_Yukki_Mod.exe，那么填写"x265_10b_Yukki_Mod.exe"。编码器**必须**跟json文件放在同一个目录下。
+* EncoderParam，编码器参数。不需要写--y4m 和 --output。
+* ContainerFormat，可选"mp4"和"mkv"。
+* VideoFormat，必须写"hevc"。
+* AudioTracks是一个json array。其中，json适用的源有几条音轨，这个array必须有几个项目。OKEGui会自动跳过空音轨或者重复音轨（适用于那些每个原盘双音轨，但是只有部分集是评论，其他集是重复的原盘），但是你依旧需要给出每条音轨的参数：
+* * TrackId，原盘中该音轨的位置，从0开始。如果想打乱原盘顺序封装，只需要将原盘中TrackId靠后的音轨，放在数组前面即可。
+* * OutputCodec，可选"flac", "aac", "ac3", "dts"。
+* * Bitrate，选择aac时候，可以指定码率。默认是192Kbps。
+* * SkipMuxing，是否强制不封装这条音轨。比如原盘5.1音轨另外走mka，就可以用这个指定跳过封装。
+* * Language，语言。默认"jpn"，可选"eng", "chn", ...
+
+* InputScript，输入脚本的全名。脚本文件**必须**跟json文件放在同一目录下。
+* Fps，脚本输出的帧率。可选23.976, 29.970, 59.940。
+* FpsNum和FpsDen，当帧率不是上述三种之一时候，按照vspipe输出的帧率填写。比如24和1，代表24.000fps
+* IncludeSub: 是否添加字幕，可选 true/false。默认false，不添加。
+* SubtitleLanguage: 字幕的语言。默认"jpn"，可选"eng"。目前无法指定多条字幕的细节；所以如果原盘有多条字幕，且不同语言，请不要用OKEGui添加字幕。
+
+
+
