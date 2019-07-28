@@ -12,3 +12,19 @@
 2. OKEGui自带的qaac工具依赖Apple Quicktime. 这点请确保你的机器按照压制组需要正确安装了iTunes或者QT Lite: https://www.free-codecs.com/qt_lite_download.htm
 
 3. 下载最新Release的zip压缩包，解压到一个纯英文目录下。双击其中OKEGui.exe，如果能正确运行显示出窗口，即安装成功。
+
+## 需要文件准备
+
+OKEGui每一批任务需要准备3个文件。这三个文件需要放在同一个文件夹内，通常建议放在蓝光的BDMV目录下。
+
+### 编码器文件
+编码器文件一般为x265.exe/x265_10b.exe，名称随意。目前OKEGui只支持x265编码。
+
+### vpy脚本文件
+vpy脚本文件指定了预处理方式。OKEGui要求vpy文件中含有两个固定的tag：
+
+`#OKE:INPUTFILE`
+`a = "00000.m2ts"`
+
+
+
