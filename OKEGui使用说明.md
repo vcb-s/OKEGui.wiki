@@ -23,7 +23,7 @@ OKEGui每一批任务需要准备3个文件。这三个文件需要放在同一�
 ### vpy脚本文件
 vpy脚本文件指定了预处理方式。OKEGui要求vpy文件中含有两个固定的tag：
 
-`#OKE:INPUTFILE\`
+`#OKE:INPUTFILE`\
 `a = "00000.m2ts"`
 
 
