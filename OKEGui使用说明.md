@@ -38,6 +38,4 @@ vpy脚本文件指定了预处理方式。OKEGui要求vpy文件中含有两个�
 
 `#OKE:DEBUG`\
 `Debug = True`\
-`if Debug:`\
-`&nbsp&nbspDebug = False`\
 `res.set_output()`
