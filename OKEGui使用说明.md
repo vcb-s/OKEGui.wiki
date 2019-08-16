@@ -2,7 +2,7 @@
 
 1. OKEGui需要.NET 4.5。Windows 8/Windows Server 2012及以上自带；Windows 7和Windows Server 2008需要自行安装:https://www.microsoft.com/zh-cn/download/details.aspx?id=30653
 
-2. OKEGui自带的qaac工具依赖Apple Quicktime. 这点请确保你的机器按照压制组需要正确安装了64bit iTunes组件或者AppleApplicationSupport : https://github.com/LittlePox/OKEGui/releases/download/3.4/AppleApplicationSupport64.msi
+2. OKEGui自带的qaac工具依赖Apple Quicktime. 这点请确保你的机器按照压制组需要正确安装了64bit iTunes组件或者AppleApplicationSupport : https://github.com/vcb-s/OKEGui/releases/download/4.0/AppleApplicationSupport64.msi
 
 3. 下载最新Release的zip压缩包，解压到一个纯英文目录下。双击其中OKEGui.exe，如果能正确运行显示出窗口，即安装成功。
 
