@@ -45,7 +45,7 @@ vpy脚本文件指定了预处理方式。OKEGui要求vpy文件中含有两个�
 * ContainerFormat，可选"mp4"和"mkv"。
 * VideoFormat，必须写"hevc"。
 * AudioTracks是一个json array。其中，json适用的源有几条音轨，这个array必须有几个项目。OKEGui会自动跳过空音轨或者重复音轨（适用于那些每个原盘双音轨，但是只有部分集是评论，其他集是重复的原盘），但是你依旧需要给出每条音轨的参数：
-* * TrackId，原盘中该音轨的位置，从0开始。如果想打乱原盘顺序封装，只需要将原盘中TrackId靠后的音轨，放在数组前面即可。
+* * TrackId，原盘中该音轨的位置，从0开始。按顺序递增。
 * * OutputCodec，可选"flac", "aac", "ac3"。（未来将添加"dts"）
 * * Bitrate，选择aac时候，可以指定码率。默认是192Kbps。
 * * SkipMuxing，是否强制不封装这条音轨。比如原盘5.1音轨另外走mka，就可以用这个指定跳过封装。
