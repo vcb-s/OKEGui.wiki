@@ -39,34 +39,30 @@ vpy脚本文件指定了预处理方式。OKEGui要求vpy文件中含有两个�
 安装包里有两个样例json文件以供参考。json文件里的项目有：
 * Version，固定写2即可。
 * ProjectName，自行填写。
-* EncoderType，必须写"x265"。
+* EncoderType，必须写"x264"或者"x265"。
 * Encoder，填写编码器的完整名称。比如你使用的编码器是x265_10b_Yukki_Mod.exe，那么填写"x265_10b_Yukki_Mod.exe"。编码器**必须**跟json文件放在同一个目录下。
 * EncoderParam，编码器参数。不需要写--y4m 和 --output。
 * ContainerFormat，可选"mp4"和"mkv"。
-* VideoFormat，必须写"hevc"。
 * AudioTracks是一个json array。其中，json适用的源有几条音轨，这个array必须有几个项目。OKEGui会自动跳过空音轨或者重复音轨（适用于那些每个原盘双音轨，但是只有部分集是评论，其他集是重复的原盘），但是你依旧需要给出每条音轨的参数：
-* * TrackId，原盘中该音轨的位置，从0开始。按顺序递增。
-* * OutputCodec，可选"flac", "aac", "ac3"。（未来将添加"dts"）
+* * OutputCodec，可选"flac", "aac", "ac3"和"dts"。
 * * Bitrate，选择aac时候，可以指定码率。默认是192Kbps。
-* * SkipMuxing，是否强制不封装这条音轨。比如原盘5.1音轨另外走mka，就可以用这个指定跳过封装。
+* * MuxOption，封装格式，可选"Default", "Mka", "External", "ExtractOnly" 和 "Skip"。"Default"是默认值，表示正常封装；"Mka"表示额外封装在mka中；"External"表示外挂，会给文件加上CRC32；"ExtractOnly"只做抽取；"Skip"直接不抽取。
 * * Language，语言。默认"jpn"，可选"eng", "chn", ...
 
 * InputScript，输入脚本的全名。脚本文件**必须**跟json文件放在同一目录下。
 * Fps，脚本输出的帧率。可选23.976, 29.970, 59.940。
 * FpsNum和FpsDen，当帧率不是上述三种之一时候，按照vspipe输出的帧率填写。比如24和1，代表24.000fps
-* IncludeSub: 是否添加字幕，可选 true/false。默认false，不添加。
-* SubtitleLanguage: 字幕的语言。默认"jpn"，可选"eng"。目前无法指定多条字幕的细节；所以如果原盘有多条字幕，且不同语言，请不要用OKEGui添加字幕。
-
+OKEGui添加字幕。
+* SubtitleTracks是一个json array，如果留空表示没有字幕。其中，json适用的源有几条字幕，这个array必须有几个项目：
+* * MuxOption，封装格式，可选"Default", "Mka", "External", "ExtractOnly" 和 "Skip"。效果同AudioTracks。
+* * Language，语言。默认"jpn"，可选"eng", "chn", ...
 ## 载入并运行任务
 
 1. OKEGui可以压制不同后缀名的源。除了原盘的m2ts，还可以以mkv等作为源文件。如果原盘不是一集一个m2ts的，可以先通过remux，封装出一集一个mkv文件的样式来压制。如果压制的文件需要章节，请提前抽取章节文件。命名为与源文件同名的txt，比如00000.m2ts->00000.txt, EP01.mkv->EP01.txt
 2. 负责压制的组员，必须先检查确保自己的机器上，vpy能正确输出，且画面正常。
 3. 点击新建任务按钮：
 * 选择OKEGui项目文件，载入json文件。如果载入成功，界面会显示任务项目的一些摘要。如果失败，按照报错信息修改json文件，并确保vpy和编码器文件在同一目录，重新尝试载入。成功后点击下一步。
-* 选择VapourSynth脚本文件。这一步自动填入，只需要再次确认下脚本是否正确。点击下一步。
 * 选择输入文件。输入文件就是待压制的视频源。OKEGui可以多选文件，也可以在选择一个文件之后，再次点击“打开文件”选择其他的文件。选择错了可以点击并删除。通常技术总监交代任务时候，会指定这套方案适用于哪些m2ts文件。点击下一步。
-* 选择编码器。这一步是自动载入的。仅需要确认信息无误即可。
-* 选择输出格式。这一步是自动载入的。输出的音轨只显示主音轨格式。同时，该页面也会再次提醒你准备好章节文件。点击完成。
 4. 当前页面上应该已经添加了刚刚指定的所有压制任务，每个源文件一个。如果还需要添加其他方案的压制任务，重复2。
 5. 如果需要多开，点击右下角“新建工作单元”和“删除工作单元”调整同时运行的任务数量。
 6. 点击“运行”开始压制任务。
