@@ -56,6 +56,11 @@ OKEGui添加字幕。
 * SubtitleTracks是一个json array，如果留空表示没有字幕。其中，json适用的源有几条字幕，这个array必须有几个项目：
 * * MuxOption，封装格式，可选"Default", "Mka", "External", "ExtractOnly" 和 "Skip"。效果同AudioTracks。
 * * Language，语言。默认"jpn"，可选"eng", "chn", ...
+* Config，这是默认的每个文件额外配置。这些参数一般单独在每一集的json里配置，这里只提供默认值。可以配置的参数有：
+* * VspipeArgs是一个json array，每一项是一个string，用"arg=value"的形式，指定传给vspipe.exe的额外参数。
+
+需要单独配置每一集的Config，通过单独的json文件（见附带）来指定。
+
 ## 载入并运行任务
 
 1. OKEGui可以压制不同后缀名的源。除了原盘的m2ts，还可以以mkv等作为源文件。如果原盘不是一集一个m2ts的，可以先通过remux，封装出一集一个mkv文件的样式来压制。如果压制的文件需要章节，请提前抽取章节文件。命名为与源文件同名的txt，比如00000.m2ts->00000.txt, EP01.mkv->EP01.txt
