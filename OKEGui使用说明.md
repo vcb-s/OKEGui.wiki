@@ -27,13 +27,19 @@ vpy脚本文件指定了预处理方式。OKEGui要求vpy文件中含有两个�
 
 第一个tag的作用是指定输入文件。接下来一行必须是 变量 = 文件名的格式。OKEGui会在批量处理任务的时候，自动替换文件名以生成不同的脚本。
 
-第二个tag的作用是关闭Debug flag。OKEGui会保证用于压制的脚本，Debug flag永远是None（无论你判断if Debug == True还是 Debug == 1/2/3，都会正确执行else: res = mvf.Depth(res, depth=10)语句）。
+第二个tag（可以不添加）的作用是关闭Debug flag。OKEGui会保证用于压制的脚本，Debug flag永远是None（无论你判断if Debug == True还是 Debug == 1/2/3，都会正确执行else: res = mvf.Depth(res, depth=10)语句）。
 
-如果平时脚本不写Debug功能（比如720p），可以通过添加无意义代码绕过：
+如果需要配合RP Checker功能，则需要输出一份跟成品相似，但是处理尽可能简单的clip：
 
-`#OKE:DEBUG`\
-`Debug = True`\
-`res.set_output()`
+1. 必须有相同的帧率和帧数。如果成品做了ivtc/deint/Trim/Splice之类的操作，则为rpc准备的clip也需要做。
+2. 必须有相同的画面内容。如果做了对画面改动较大的操作，例如Crop/TextSub等操作，则为rpc准备的clip也需要做。
+3. 分辨率和Bitdepth不重要，RPC会自动转为与成品相同的规格。
+
+绝大多数情况下，src8/src16就足够了。以src8为例，脚本里需要含有：
+
+`src8.set_output(1)`
+
+经过set_output(1)输出的clip会被用来执行RpCheck。
 
 ### json文件
 安装包里有两个样例json文件以供参考。json文件里的项目有：
