@@ -1,8 +1,8 @@
 ## 安装
 
-1. OKEGui需要.NET 4.5。Windows 8 / Windows Server 2012 及以上自带；Windows 7 和 Windows Server 2008 需要自行安装：https://www.microsoft.com/zh-cn/download/details.aspx?id=30653
+1. OKEGui 需要 .NET 4.5。Windows 8 / Windows Server 2012 及以上自带；Windows 7 和 Windows Server 2008 需要自行安装：https://www.microsoft.com/zh-cn/download/details.aspx?id=30653
 
-2. OKEGui 自带的 qaac 工具依赖 Apple Quicktime。这点请确保你的机器按照压制组需要正确安装了 64-bit iTunes 组件或者AppleApplicationSupport：https://github.com/vcb-s/OKEGui/releases/download/4.0/AppleApplicationSupport64.msi
+2. OKEGui 自带的 qaac 工具依赖 Apple Quicktime。这点请确保你的机器按照压制组需要正确安装了 64-bit iTunes 组件或者 AppleApplicationSupport：https://github.com/vcb-s/OKEGui/releases/download/4.0/AppleApplicationSupport64.msi
 
 3. 下载最新 Release 的 zip 压缩包，解压到一个纯英文目录下。双击其中 OKEGui.exe，如果能正确运行显示出窗口，即安装成功。
 
@@ -71,8 +71,8 @@ vpy 脚本文件指定了预处理方式。OKEGui 要求 vpy 文件中含有两�
 1. OKEGui 可以压制不同后缀名的源。除了原盘的 m2ts，还可以以 mkv 等作为源文件。如果原盘不是一集一个 m2ts 的，可以先通过 remux，封装出一集一个 mkv 文件的样式来压制。如果压制的文件需要章节，请提前抽取章节文件。命名为与源文件同名的 txt，比如 00000.m2ts -> 00000.txt, EP01.mkv -> EP01.txt
 2. 负责压制的组员，必须先检查确保自己的机器上，vpy 能正确输出，且画面正常。
 3. 点击新建任务按钮：
-* 选择 OKEGui 项目文件，载入 json 文件。如果载入成功，界面会显示任务项目的一些摘要。如果失败，按照报错信息修改 json 文件，并确保 vpy 和编码器文件在同一目录，重新尝试载入。成功后点击下一步。
-* 选择输入文件。输入文件就是待压制的视频源。OKEGui 可以多选文件，也可以在选择一个文件之后，再次点击“打开文件”选择其他的文件。选择错了可以点击并删除。通常技术总监交代任务时候，会指定这套方案适用于哪些 m2ts 文件。点击下一步。
+    * 选择 OKEGui 项目文件，载入 json 文件。如果载入成功，界面会显示任务项目的一些摘要。如果失败，按照报错信息修改 json 文件，并确保 vpy 和编码器文件在同一目录，重新尝试载入。成功后点击下一步。
+    * 选择输入文件。输入文件就是待压制的视频源。OKEGui 可以多选文件，也可以在选择一个文件之后，再次点击“打开文件”选择其他的文件。选择错了可以点击并删除。通常技术总监交代任务时候，会指定这套方案适用于哪些 m2ts 文件。点击下一步。
 4. 当前页面上应该已经添加了刚刚指定的所有压制任务，每个源文件一个。如果还需要添加其他方案的压制任务，重复 2。
 5. 如果需要多开，点击右下角“新建工作单元”和“删除工作单元”调整同时运行的任务数量。
 6. 点击“运行”开始压制任务。
