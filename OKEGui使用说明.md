@@ -56,8 +56,8 @@ vpy 脚本文件指定了预处理方式。OKEGui 要求 vpy 文件中含有两�
     * Language，语言。默认"jpn"，可选"eng", "chn", ...
 
 * InputScript，输入脚本的全名。脚本文件**必须**跟 json 文件放在同一目录下。
-* Fps，脚本输出的帧率。可选 23.976, 29.970, 59.940。
-* FpsNum 和 FpsDen，当帧率不是上述三种之一时候，按照 vspipe 输出的帧率填写。比如 24 和 1，代表 24.000 fps。
+* Fps，脚本输出的帧率。可选 1.0, 23.976, 24.000, 25.000, 29.970, 50.000, 59.940。
+* FpsNum 和 FpsDen，当帧率不是上述七种之一时候，按照 vspipe 输出的帧率填写。比如 24 和 1，代表 24.000 fps。
 * SubtitleTracks 是一个 json array，如果留空表示没有字幕。其中，json 适用的源有几条字幕，这个 array 必须有几个项目：
     * MuxOption，封装格式，可选"Default", "Mka", "External", "ExtractOnly" 和 "Skip"。效果同 AudioTracks。
     * Language，语言。默认"jpn"，可选"eng", "chn", ...
