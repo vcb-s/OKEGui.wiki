@@ -55,18 +55,16 @@ vpy 脚本文件指定了预处理方式。OKEGui 要求 vpy 文件中含有两�
     * MuxOption，封装格式，可选"Default", "Mka", "External", "ExtractOnly" 和 "Skip"。"Default"是默认值，表示正常封装；"Mka"表示额外封装在mka中；"External"表示外挂，会给文件加上CRC32；"ExtractOnly"只做抽取；"Skip"直接不抽取。
     * Language，语言。默认"jpn"，可选"eng", "chn", ...
     * Name，轨道的名称，比如"Main Audio"之类。
-
+* SubtitleTracks 是一个 json array，如果留空表示没有字幕。其中，json 适用的源有几条字幕，这个 array 必须有几个项目：
+    * MuxOption，封装格式，可选"Default", "Mka", "External", "ExtractOnly" 和 "Skip"。效果同 AudioTracks。
+    * Language，语言。默认"jpn"，可选"eng", "chn", ...
+    * Name，轨道的名称，比如"Main Subtitle"之类。
 * InputScript，输入脚本的全名。脚本文件**必须**跟 json 文件放在同一目录下。
 * Fps，脚本输出的帧率。可选 1.0, 23.976, 24.000, 25.000, 29.970, 50.000, 59.940。
 * FpsNum 和 FpsDen，当帧率不是上述七种之一时候，按照 vspipe 输出的帧率填写。比如 24 和 1，代表 24.000 fps。
 * TimeCode 是一个boolean，表示这个任务会不会有vfr输出。指定TimeCode为True后，可以不用指定Fps数据。
-* SubtitleTracks 是一个 json array，如果留空表示没有字幕。其中，json 适用的源有几条字幕，这个 array 必须有几个项目：
-    * MuxOption，封装格式，可选"Default", "Mka", "External", "ExtractOnly" 和 "Skip"。效果同 AudioTracks。
-    * Language，语言。默认"jpn"，可选"eng", "chn", ...
-    * Name，轨道的名称，比如"Main Audio"之类。
 * Config，这是默认的每个文件额外配置。这些参数一般单独在每一集的json里配置，这里只提供默认值。可以配置的参数有：
     * VspipeArgs 是一个 json array，每一项是一个 string，用"arg=value"的形式，指定传给 vspipe.exe 的额外参数。
-
 需要单独配置每一集的 Config，通过单独的 json 文件（见附带 00001.m2ts.json）来指定。
 
 ## 载入并运行任务
