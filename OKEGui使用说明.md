@@ -62,9 +62,12 @@ vpy 脚本文件指定了预处理方式。OKEGui 要求 vpy 文件中含有两�
 * InputScript，输入脚本的全名。脚本文件**必须**跟 json 文件放在同一目录下。
 * Fps，脚本输出的帧率。可选 1.0, 23.976, 24.000, 25.000, 29.970, 50.000, 59.940。
 * FpsNum 和 FpsDen，当帧率不是上述七种之一时候，按照 vspipe 输出的帧率填写。比如 24 和 1，代表 24.000 fps。
-* TimeCode 是一个boolean，表示这个任务会不会有vfr输出。指定TimeCode为True后，可以不用指定Fps数据。
+* TimeCode 是一个 boolean，表示这个任务是否为 VFR 输出。指定 TimeCode 为 true 后，可以不用指定 Fps 数据。
+* Rpc 是一个 boolean，表示这个任务是否在压制完成后自动执行 RP Checker。
+* InputFiles 是一个 json array，可以用于指定这个任务的输入源文件，例如 "BDMV\\STREAM\\00000.m2ts"。
 * Config，这是默认的每个文件额外配置。这些参数一般单独在每一集的json里配置，这里只提供默认值。可以配置的参数有：
     * VspipeArgs 是一个 json array，每一项是一个 string，用"arg=value"的形式，指定传给 vspipe.exe 的额外参数。
+
 需要单独配置每一集的 Config，通过单独的 json 文件（见附带 00001.m2ts.json）来指定。
 
 ## 载入并运行任务
