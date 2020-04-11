@@ -11,10 +11,10 @@
 OKEGui 每一批任务需要由技术总监准备 3 个文件。这 3 个文件需要放在同一个文件夹内，通常建议放在蓝光的 BDMV 目录下。
 
 ### 编码器文件
-编码器文件一般为 x265.exe / x265_10b.exe，名称随意。目前 OKEGui 只支持 x265 编码。
+x265 或 x264 编码器的可执行文件，如 x265.exe。
 
 ### vpy 脚本文件
-vpy 脚本文件指定了预处理方式。OKEGui 要求 vpy 文件中含有两个固定的 tag：
+vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中两个固定的 tag：
 
 `#OKE:INPUTFILE`\
 `a = "00000.m2ts"`\
@@ -46,7 +46,7 @@ vpy 脚本文件指定了预处理方式。OKEGui 要求 vpy 文件中含有两�
 * Version，固定写 2 即可。
 * ProjectName，自行填写。
 * EncoderType，必须写"x264"或者"x265"。
-* Encoder，填写编码器的完整名称。比如你使用的编码器是 x265_10b_Yukki_Mod.exe，那么填写"x265_10b_Yukki_Mod.exe"。编码器**必须**跟json文件放在同一个目录下。
+* Encoder，填写编码器的完整名称。比如你使用的编码器是 x265_10b_Yukki_Mod.exe，那么填写"x265_10b_Yukki_Mod.exe"。编码器**必须**跟 json 文件放在同一个目录下。
 * EncoderParam，编码器参数。不需要写 --y4m 和 --output。
 * ContainerFormat，可选"mp4"和"mkv"。
 * AudioTracks 是一个 json array。其中，json 适用的源有几条音轨，这个 array 必须有几个项目。OKEGui 会自动跳过空音轨或者重复音轨（适用于那些每个原盘双音轨，但是只有部分集是评论，其他集是重复的原盘），但是你依旧需要给出每条音轨的参数：
