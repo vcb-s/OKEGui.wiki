@@ -2,9 +2,9 @@
 
 1. OKEGui 需要 .NET 4.5。Windows 8 / Windows Server 2012 及以上自带；Windows 7 和 Windows Server 2008 需要自行安装：https://www.microsoft.com/zh-cn/download/details.aspx?id=30653
 
-2. OKEGui 自带的 qaac 工具依赖 Apple Quicktime。这点请确保你的机器按照压制组需要正确安装了 64-bit iTunes 组件或者 AppleApplicationSupport：https://github.com/vcb-s/OKEGui/releases/download/4.0/AppleApplicationSupport64.msi
+2. OKEGui 自带的 qaac 工具依赖 Apple QuickTime。这点请确保你的机器按照压制组需要正确安装了 64-bit iTunes 组件或者 AppleApplicationSupport：https://github.com/vcb-s/OKEGui/releases/download/4.0/AppleApplicationSupport64.msi
 
-3. 下载最新 Release 的 zip 压缩包，解压到一个纯英文目录下。双击其中 OKEGui.exe，如果能正确运行显示出窗口，即安装成功。
+3. 下载最新 Release 的 zip 压缩包，解压到一个纯英文目录下。双击其中 OKEGui.exe 运行。首次运行时可能需要指定 VSPipe.exe 和 RPChecker.exe 的位置，主界面窗口显示后，在下方的“空闲内存数”填写你可以分配给压制使用的内存大小。
 
 ## 需要文件准备
 
