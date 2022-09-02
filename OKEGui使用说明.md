@@ -43,7 +43,7 @@ vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中两个�
 
 ### json 文件
 安装包里有两个样例 json 文件以供参考。json 文件里的项目有：
-* Version，固定写 2 即可。
+* Version，固定写 3 即可。OKEGui 从 v8.0.0 开始在此项为 3 时开启强制检查 VS 环境版本。
 * ProjectName，自行填写。
 * EncoderType，必须写"x264"或者"x265"。
 * Encoder，填写编码器的完整名称。比如你使用的编码器是 x265_10b_Yukki_Mod.exe，那么填写"x265_10b_Yukki_Mod.exe"。编码器**必须**跟 json 文件放在同一个目录下。
