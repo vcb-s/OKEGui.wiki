@@ -11,7 +11,7 @@
 OKEGui 每一批任务需要由技术总监准备 2 个文件。这 2 个文件需要放在同一个文件夹内，通常建议放在蓝光的 BDMV 目录下。
 
 ### vpy 脚本文件
-vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中两个固定的 tag：
+vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中几个固定的 tag：
 
 `#OKE:INPUTFILE`\
 `a = "00000.m2ts"`\
@@ -20,11 +20,12 @@ vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中两个�
 `#OKE:DEBUG`\
 `Debug = True`\
 `if Debug:`\
-`......`
+`......`\
+`else: res = mvf.Depth(res, depth=10)`
 
-第一个 tag 必须存在，作用是指定输入文件。接下来一行必须是 变量 = 文件名的格式。OKEGui 会在批量处理任务的时候，自动替换文件名以生成不同的脚本。
+`#OKE:INPUTFILE` 必须存在，作用是指定输入文件。接下来一行必须是 变量 = 文件名的格式。OKEGui 会在批量处理任务的时候，自动替换文件名以生成不同的脚本。
 
-第二个 tag 可以不添加，作用是关闭 Debug flag。OKEGui 会保证用于压制的脚本，Debug flag 永远是 `None`（无论你判断 `if Debug == True` 还是 `Debug == 1/2/3`，都会正确执行 `else: res = mvf.Depth(res, depth=10)` 语句）。
+`#OKE:DEBUG` 可以不添加，作用是确保关闭 Debug flag。OKEGui 会保证用于压制的脚本，Debug flag 永远是 `None`（无论你判断 `if Debug == True` 还是 `Debug == 1/2/3`，都会正确执行 `else: res = mvf.Depth(res, depth=10)` 语句）。
 
 如果需要配合 RPC（RP Checker）功能，则需要输出一份跟成品相似，但是处理尽可能简单的 clip：
 
@@ -32,37 +33,42 @@ vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中两个�
 2. 必须有相同的画面内容。如果做了对画面改动较大的操作，例如 crop/textsub 等操作，则为 RPC 准备的 clip 也需要做。
 3. 分辨率和 bitdepth 不重要，因为 RPC 会自动转为与成品相同的规格。
 
-绝大多数情况下，src8/src16 就足够了。以 src8 为例，脚本里需要含有：
+绝大多数情况下，src8 或 src16 就足够了。以 src8 为例，脚本里需要含有：
 
 `src8.set_output(1)`
 
-经过 set_output(1) 输出的 clip 会被用来执行 RPC。
+经过 set_output(1) 输出的 clip 会被用来和压制成品对比。
 
 ### json 文件
 安装包里提供了若干样例 json 文件以供参考。json 文件里的项目有：
 * `Version`，目前固定为 `3`。OKEGui 从 v8.0.0 开始在此项为 `3` 时开启强制检查 VS 环境版本。
 * `ProjectName`，自行填写。
 * `EncoderType`，必须是 `x264` 或者 `x265`。
+* `Encoder`，填写编码器的文件名。可以使用相对或绝对路径。一般来说此项可以不写（默认使用 OKEGui 自带的编码器）。
 * `EncoderParam`，编码器参数。不需要写 `--y4m` 和 `--output`。
-* `ContainerFormat`，可以是 `mp4` 或 `mkv`。
+* `ContainerFormat`，压制成品封装容器，可以是 `mp4` 或 `mkv`。
 * `AudioTracks` 是一个 json array。其中，json 适用的源文件包含几条音轨，这个 array 就必须有几个项目。OKEGui 会自动跳过空音轨或者重复音轨（适用于那些每个源 M2TS 文件都有双音轨，但只有部分包含评论音轨，其他则是重复音轨的 Blu-ray 原盘），但是你依旧需要给出每条音轨的参数：
-    * `OutputCodec`，可选 `flac`、`aac`、`ac3` 或 `dts`。
+    * `OutputCodec`，可选 `flac`、`aac`、`ac3` 或 `dts`。其中 `ac3` 和 `dts` 只能作为抽取原盘相同编码音轨使用，不支持重编码为这些格式。
     * `Bitrate`，前一项为 `aac` 时，可以指定码率。默认为 `192`（kbps）。
+    * `Lossy`，标记是否强制有损重编码，可设置为 `true` 或 `false`。如果为 `true`，则当源音轨为有损编码格式时也仍可重编码为 AAC。
     * `MuxOption`，封装格式，可选 `Default`、`Mka`、`External`、`ExtractOnly` 或 `Skip`。默认为 `Default`，表示正常封装；`Mka` 表示额外封装在 MKA 文件中；`External` 表示外挂，会给文件加上 CRC32；`ExtractOnly` 只做抽取；`Skip` 直接不抽取。
     * `Language`，轨道语言。默认为 `jpn`，可选 `eng`、`chi` 等等。
-    * `Name`，轨道名称，例如可设置为 `Main`、`Commentary`、`2.0ch`、`5.1ch` 等等。
+    * `Name`，轨道名称。例如可设置为 `Main`、`Commentary`、`2.0ch`、`5.1ch` 等等。
     * `Optional`，标记是否为可选，可设置为 `true` 或 `false`。如果为 `true`，则在原盘不存在该条轨道时直接忽略，而不报错。注意，如果有多条轨道均标记为 `"Optional": true`，则要求他们要么都存在，要么都不存在。
-* `SubtitleTracks` 是一个 json array。json 适用的源文件包含几条字幕，这个 array 就必须有几个项目；如果不写则表示没有字幕：
-    * `MuxOption`，封装格式，可选 `Default`、`Mka`、`External`、`ExtractOnly` 或 `Skip`，效果同上。
+    * `Order`，自定义轨道顺序，可设置为范围内任意整数。一般来说，只需要把希望提前至音轨第一位的轨道设置为 `1` 即可；OKEGui 会将其余轨道保留源文件顺序排列。
+* `SubtitleTracks` 是一个 json array。json 适用的源文件包含几条字幕，这个 array 就必须有几个项目。OKEGui 会自动跳过空字幕轨，但是你依旧需要给出每条字幕轨的参数：
+    * `MuxOption`，封装格式，可选 `Default`、`Mka`、`External`、`ExtractOnly` 或 `Skip`，效果同上。注意对于 MKV 源中的 ASS 或 SRT 字幕只能设置为 `Skip`。
     * `Language`，轨道语言。默认为 `jpn`，可选 `eng`、`chi` 等等。
-    * `Name`，轨道名称，例如可设置为 `Japanese`、`English` 等等。
+    * `Name`，轨道名称。例如可设置为 `Japanese`、`English` 等等。
     * `Optional`，标记是否为可选，同上。
+    * `Order`，自定义轨道顺序，可设置为范围内任意整数。与上述音轨顺序类似。
 * `InputScript`，输入脚本的文件名。脚本文件**必须**和 json 文件放在同一目录下。
 * `Fps`，脚本输出的帧率。可选 `1.0`、`23.976`、`24.000`、`25.000`、`29.970`、`50.000`、`59.940`。
-* `FpsNum` 和 `FpsDen`，当帧率不是上述七种之一时，按照 VSPipe 输出的帧率填写。比如分别为 `24` 和 `1`，代表 24.000 fps。
-* `TimeCode`，表示该任务是否为 VFR 输出。可选 `true` 或 `false`。设置为 true 时，可以不用再设置 `Fps`。
-* `Rpc`，表示是否在任务压制完成后自动执行 RPC。可选 `true` 或 `false`。
-* `InputFiles` 是一个 json array，可以用于指定这个任务的输入源文件，例如 `BDMV\\STREAM\\00000.m2ts`。
+* `FpsNum` 和 `FpsDen`，当帧率不是上述七种之一时，按照 VSPipe 输出的帧率填写。比如分别为 `30` 和 `1`，代表 30.000 fps。
+* `TimeCode`，表示是否为 VFR 输出。可选 `true` 或 `false`。设置为 true 时，不用再设置 `Fps`。
+* `RenumberChapters`，表示是否自动修正章节名称为 `Chapter 01`、`Chapter 02`……等等。可选 `true` 或 `false`。注意在设置为 `true` 时，自定义章节（手动放入的 TXT 文件）也将会被重命名。
+* `Rpc`，表示是否在压制完成后执行 RPC。可选 `true` 或 `false`。执行 RPC 对 vpy 的要求见前一节。
+* `InputFiles` 是一个 json array，可以用于指定这个任务的输入源文件，例如 `BDMV\\STREAM\\00000.m2ts`。可以使用相对或绝对路径。
 * `Config`，默认的每个源文件的额外配置。这些参数一般单独在每一集的 json 里配置，这里只提供默认值。可以配置的参数有：
     * `VspipeArgs` 是一个 json array，每一项是一个 string，用 `arg=value` 的形式，指定传给 VSPipe.exe 的额外参数。
 
@@ -71,7 +77,7 @@ vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中两个�
 ## 载入并运行任务
 
 1. OKEGui 可以压制不同后缀名的源。除了 Blu-ray 原盘的 M2TS，还能以 MKV 等作为源文件。如果 Blu-ray 不是一集一个 M2TS 的，可以先通过 remux，封装出一集一个 MKV 文件来压制。
-2. OKEGui 会自动抽取 M2TS 对应的章节以及 MKV 内封的章节。如果需要对源章节做修改（如修正错误的章节时间或手动输入章节标题），请提前手动抽取章节文件，修改完毕后命名为与源文件同名的 txt，比如 00000.m2ts -> 00000.txt, EP01.mkv -> EP01.txt，并放到源文件同目录下。
+2. OKEGui 会自动抽取 M2TS 对应的章节以及 MKV 内封的章节。如果需要对源章节做修改（如修正错误的章节时间或手动输入章节标题），请提前手动抽取章节文件，修改完毕后命名为与源文件同名的 txt，比如 00000.m2ts -> 00000.txt, EP01.mkv -> EP01.txt，并放到源文件同目录下。手动编辑的章节文件名也可以加上语言标签，例如 00000.jpn.txt，封装时会自动带上。
 3. 负责压制的组员，必须先检查确保自己的机器上，vpy 能正确输出，且画面正常。
 4. 点击新建任务按钮：
     * 选择 OKEGui 项目文件，载入 json 文件。如果载入成功，界面会显示任务项目的一些摘要。如果失败，按照报错信息修改 json 文件，重新尝试载入。成功后点击下一步。
@@ -79,6 +85,9 @@ vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中两个�
 5. 当前主界面上应该已经添加了刚刚指定的所有压制任务，每个源文件一个。如果还需要添加其他方案的压制任务，重复步骤 4。
 6. 如果需要多开，点击右下角“新建工作单元”和“删除工作单元”调整同时运行的任务数量。
 7. 点击“运行”开始压制任务。
+8. 压制任务完成后，可以点击主界面“花屏检查”一栏中的按钮查看 RPC 结果。
+9. 双击已完成的压制任务所在的行（“花屏检查”结果按钮除外），可以直接打开成品所在目录并高亮成品文件。
+10. 项目的 json 文件所在目录下会有一个名为 output 的目录，包含所有成品文件，如 MKV、MKA 和 MP4 等；如果花屏检查未通过，则该任务的 RPC 结果文件也将出现在 output 里。负责压制的组员需要将 output 内的文件整理上传，交给其他相关负责组员。
 
 ## 常见错误检查
 
