@@ -1,57 +1,78 @@
 ## 安装
 
-1. OKEGui 需要 .NET 4.5。Windows 8 / Windows Server 2012 及以上自带；Windows 7 和 Windows Server 2008 需要[自行安装](https://www.microsoft.com/zh-cn/download/details.aspx?id=30653)。此外请注意，版本号为 1809 以及更早的 Windows 系统有 DLL 加载数量限制，可能无法支持完整的滤镜包，故不再推荐使用。
-
-2. OKEGui 自带的 qaac 工具依赖 Apple QuickTime。这点请确保你的机器按照压制组需要正确安装了 64-bit iTunes 组件或者 [AppleApplicationSupport](https://github.com/vcb-s/OKEGui/releases/download/4.0/AppleApplicationSupport64.msi)。注：整套压制环境打包内已经包含所需 QuickTime 文件，无需另外安装。
-
-3. 下载最新 Release 的 zip 压缩包，解压到一个纯英文目录下。双击其中 OKEGui.exe 运行。首次运行时可能需要指定 VSPipe.exe 和 RPChecker.exe 的位置，主界面窗口显示后，在下方的“空闲内存数”填写你可以分配给压制使用的内存大小。
+1. OKEGui 需要 .NET 4.5。Windows 8 / Windows Server 2012 及以上自带；Windows 7 和 Windows Server 2008 需要[自行安装](https://www.microsoft.com/zh-cn/download/details.aspx?id=30653)。此外请注意，版本号为 1809 以及更早的 Windows 系统（包括 Windows Server 2019）有 DLL 加载不能超过 128 个的限制，可能无法支持完整的滤镜包，故不再推荐使用。
+2. OKEGui 自带的 qaac 工具依赖 Apple QuickTime。请确保你的机器正确安装了 64-bit iTunes 组件或者 [AppleApplicationSupport](https://github.com/vcb-s/OKEGui/releases/download/4.0/AppleApplicationSupport64.msi)。注：整套压制环境打包内已经包含所需 QuickTime 文件，无需另外安装。
+3. 下载最新 Release 的 zip 压缩包，解压到一个纯英文目录下。双击其中 OKEGui.exe 运行。首次运行时可能需要指定 VSPipe.exe 的位置（整套压制环境打包不需要），主界面窗口显示后，在下方的“空闲内存数”填写你可以分配给压制使用的内存大小。一般来说配合 VapourSynth R55 以上或 VapourSynth-Classic 使用时无需指定手动限制内存，可以直接在“空闲内存数”填 0。
 
 ## 需要文件准备
 
-OKEGui 每一批任务需要由技术总监准备 2 个文件。这 2 个文件需要放在同一个文件夹内，通常建议放在蓝光的 BDMV 目录下。
+OKEGui 每一批任务需要由技术总监准备 2 个文件：一个 vpy 脚本文件和一个 json 文件。这 2 个文件需要放在同一个文件夹内，通常建议放在蓝光的 BDMV 目录下。
 
 ### vpy 脚本文件
 vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中几个固定的 tag：
 
-`#OKE:INPUTFILE`\
-`a = "00000.m2ts"`\
-`......`
+* `#OKE:INPUTFILE` 必须存在，作用是指定输入文件。接下来一行必须是“变量 = 文件名”的格式。例如：
+```python
+#OKE:INPUTFILE
+a = "00000.m2ts"
+src = core.lsmas.LWLibavSource(a)
+```
+OKEGui 会在批量处理任务的时候，自动替换文件名以生成不同的脚本。
 
-`#OKE:DEBUG`\
-`Debug = True`\
-`if Debug:`\
-`......`\
-`else: res = mvf.Depth(res, depth=10)`
+* `#OKE:DEBUG` 可以不添加，作用是确保关闭 Debug flag。例如：
+```python
+#OKE:DEBUG
+debug = True
+if debug:
+    ......
+else:
+    res = mvf.Depth(res, depth=10)
+```
+OKEGui 会保证用于压制的脚本，Debug flag 永远是 `None`（无论你判断 `if Debug == True` 还是 `Debug == 1/2/3`，都会正确执行 `else: res = mvf.Depth(res, depth=10)` 语句）。
 
-`#OKE:INPUTFILE` 必须存在，作用是指定输入文件。接下来一行必须是 变量 = 文件名的格式。OKEGui 会在批量处理任务的时候，自动替换文件名以生成不同的脚本。
+* `#OKE:MEMORY` 可以不添加，作用是让 OKEGui 根据主界面“空闲内存数”填写的数值来估算并设置一个合适的 VS 缓存最大值。例如：
+```python
+#OKE:MEMORY
+core.max_cache_size = 8000
+```
+如前所述，现在我们一般是无需手动设置内存限制的，所以这个 tag 一般不需要。
 
-`#OKE:DEBUG` 可以不添加，作用是确保关闭 Debug flag。OKEGui 会保证用于压制的脚本，Debug flag 永远是 `None`（无论你判断 `if Debug == True` 还是 `Debug == 1/2/3`，都会正确执行 `else: res = mvf.Depth(res, depth=10)` 语句）。
+* `#OKE:PROJECTDIR` 可以不添加，可以用来获取 vpy 脚本文件所在的绝对路径，从而方便加载额外的脚本或滤镜。例如：
+```python
+import os
 
-如果需要配合 RPC（RP Checker）功能，则需要输出一份跟成品相似，但是处理尽可能简单的 clip：
+#OKE:PROJECTDIR
+projDir = '.'
+sys.path.insert(1, projDir) # some packages rely on having '' as sys.path[0]
+import custom  # import python modules under the project directory
+core.std.LoadPlugin(os.path.realpath(os.path.join(projDir, 'libcustom.dll'))) # or load custom plugins
+```
+
+如果需要配合 RPC（RP Checker）功能，则 vpy 脚本内还需要定义一个额外的输出，其与成品相似，但是处理尽可能简单：
 
 1. 必须有相同的帧率和帧数。如果成品做了 IVTC/deinterlace/trim/splice 之类的操作，则为 RPC 准备的 clip 也需要做。
 2. 必须有相同的画面内容。如果做了对画面改动较大的操作，例如 crop/textsub 等操作，则为 RPC 准备的 clip 也需要做。
 3. 分辨率和 bitdepth 不重要，因为 RPC 会自动转为与成品相同的规格。
 
 绝大多数情况下，src8 或 src16 就足够了。以 src8 为例，脚本里需要含有：
-
-`src8.set_output(1)`
-
-经过 set_output(1) 输出的 clip 会被用来和压制成品对比。
+```python
+src8.set_output(1)
+```
+经过 `set_output(1)` 输出的 clip 会被用来和压制成品对比。
 
 ### json 文件
 安装包里提供了若干样例 json 文件以供参考。json 文件里的项目有：
 * `Version`，目前固定为 `3`。OKEGui 从 v8.0.0 开始在此项为 `3` 时开启强制检查 VS 环境版本。
 * `ProjectName`，自行填写。
 * `EncoderType`，必须是 `x264` 或者 `x265`。
-* `Encoder`，填写编码器的文件名。可以使用相对或绝对路径。一般来说此项可以不写（默认使用 OKEGui 自带的编码器）。
+* `Encoder`，填写编码器的文件名。可以使用相对或绝对路径。除非测试需要，不建议写这一项（即默认使用 OKEGui 自带的编码器）。
 * `EncoderParam`，编码器参数。不需要写 `--y4m` 和 `--output`。
 * `ContainerFormat`，压制成品封装容器，可以是 `mp4` 或 `mkv`。
 * `AudioTracks` 是一个 json array。其中，json 适用的源文件包含几条音轨，这个 array 就必须有几个项目。OKEGui 会自动跳过空音轨或者重复音轨（适用于那些每个源 M2TS 文件都有双音轨，但只有部分包含评论音轨，其他则是重复音轨的 Blu-ray 原盘），但是你依旧需要给出每条音轨的参数：
     * `OutputCodec`，可选 `flac`、`aac`、`ac3` 或 `dts`。其中 `ac3` 和 `dts` 只能作为抽取原盘相同编码音轨使用，不支持重编码为这些格式。
     * `Bitrate`，前一项为 `aac` 时，可以指定码率。默认为 `192`（kbps）。
-    * `Lossy`，标记是否强制有损重编码，可设置为 `true` 或 `false`。如果为 `true`，则当源音轨为有损编码格式时也仍可重编码为 AAC。
-    * `MuxOption`，封装格式，可选 `Default`、`Mka`、`External`、`ExtractOnly` 或 `Skip`。默认为 `Default`，表示正常封装；`Mka` 表示额外封装在 MKA 文件中；`External` 表示外挂，会给文件加上 CRC32；`ExtractOnly` 只做抽取；`Skip` 直接不抽取。
+    * `Lossy`，标记是否强制有损重编码，可设置为 `true` 或 `false`。如果为 `true`，则当源音轨为有损编码格式时也仍可重编码为 AAC，否则会报错。
+    * `MuxOption`，封装格式，可选 `Default`、`Mka`、`External`、`ExtractOnly` 或 `Skip`。默认为 `Default`，表示正常封装；`Mka` 表示额外封装在 MKA 文件中；`External` 表示外挂，会给文件名加上 CRC32；`ExtractOnly` 只做抽取；`Skip` 直接不抽取。
     * `Language`，轨道语言。默认为 `jpn`，可选 `eng`、`chi` 等等。
     * `Name`，轨道名称。例如可设置为 `Main`、`Commentary`、`2.0ch`、`5.1ch` 等等。
     * `Optional`，标记是否为可选，可设置为 `true` 或 `false`。如果为 `true`，则在原盘不存在该条轨道时直接忽略，而不报错。注意，如果有多条轨道均标记为 `"Optional": true`，则要求他们要么都存在，要么都不存在。
@@ -62,11 +83,11 @@ vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中几个�
     * `Name`，轨道名称。例如可设置为 `Japanese`、`English` 等等。
     * `Optional`，标记是否为可选，同上。
     * `Order`，自定义轨道顺序，可设置为范围内任意整数。与上述音轨顺序类似。
-* `InputScript`，输入脚本的文件名。脚本文件**必须**和 json 文件放在同一目录下。
+* `InputScript`，输入 vpy 脚本的文件名。脚本文件**必须**和 json 文件放在同一目录下。
 * `Fps`，脚本输出的帧率。可选 `1.0`、`23.976`、`24.000`、`25.000`、`29.970`、`50.000`、`59.940`。
 * `FpsNum` 和 `FpsDen`，当帧率不是上述七种之一时，按照 VSPipe 输出的帧率填写。比如分别为 `30` 和 `1`，代表 30.000 fps。
 * `TimeCode`，表示是否为 VFR 输出。可选 `true` 或 `false`。设置为 true 时，不用再设置 `Fps`。
-* `RenumberChapters`，表示是否自动修正章节名称为 `Chapter 01`、`Chapter 02`……等等。可选 `true` 或 `false`。注意在设置为 `true` 时，自定义章节（手动放入的 TXT 文件）也将会被重命名。
+* `RenumberChapters`，表示是否自动修正章节标题为 `Chapter 01`、`Chapter 02`……等等。可选 `true` 或 `false`。注意在设置为 `true` 时，自定义章节（手动放入的 TXT 文件）中的章节标题也将会被重命名。
 * `Rpc`，表示是否在压制完成后执行 RPC。可选 `true` 或 `false`。执行 RPC 对 vpy 的要求见前一节。
 * `InputFiles` 是一个 json array，可以用于指定这个任务的输入源文件，例如 `BDMV\\STREAM\\00000.m2ts`。可以使用相对或绝对路径。
 * `Config`，默认的每个源文件的额外配置。这些参数一般单独在每一集的 json 里配置，这里只提供默认值。可以配置的参数有：
