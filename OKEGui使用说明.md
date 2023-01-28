@@ -19,7 +19,7 @@ src = core.lsmas.LWLibavSource(a)
 ```
 OKEGui 会在批量处理任务的时候，自动替换文件名以生成不同的脚本。
 
-* `#OKE:DEBUG` 可以不添加，作用是确保关闭 Debug flag。例如：
+* `#OKE:DEBUG` 可以不添加，作用是确保关闭 debug flag。例如：
 ```python
 #OKE:DEBUG
 debug = True
@@ -28,7 +28,7 @@ if debug:
 else:
     res = mvf.Depth(res, depth=10)
 ```
-OKEGui 会保证用于压制的脚本，Debug flag 永远是 `None`（无论你判断 `if Debug == True` 还是 `Debug == 1/2/3`，都会正确执行 `else: res = mvf.Depth(res, depth=10)` 语句）。
+OKEGui 会保证用于压制的脚本，debug flag 永远是 `None`（无论你判断 `if debug == True` 还是 `debug == 1/2/3`，都会正确执行 `else: res = mvf.Depth(res, depth=10)` 语句）。
 
 * `#OKE:MEMORY` 可以不添加，作用是让 OKEGui 根据主界面“空闲内存数”填写的数值来估算并设置一个合适的 VS 缓存最大值。例如：
 ```python
