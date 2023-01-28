@@ -14,7 +14,7 @@ vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中几个�
 * `#OKE:INPUTFILE` 必须存在，作用是指定输入文件。接下来一行必须是“变量 = 文件名”的格式。例如：
 ```python
 #OKE:INPUTFILE
-a = "00000.m2ts"
+a = "00000.m2ts" # to be replaced
 src = core.lsmas.LWLibavSource(a)
 ```
 OKEGui 会在批量处理任务的时候，自动替换文件名以生成不同的脚本。
@@ -33,7 +33,7 @@ OKEGui 会保证用于压制的脚本，Debug flag 永远是 `None`（无论你�
 * `#OKE:MEMORY` 可以不添加，作用是让 OKEGui 根据主界面“空闲内存数”填写的数值来估算并设置一个合适的 VS 缓存最大值。例如：
 ```python
 #OKE:MEMORY
-core.max_cache_size = 8000
+core.max_cache_size = 8000 # to be replaced
 ```
 如前所述，现在我们一般是无需手动设置内存限制的，所以这个 tag 一般不需要。
 
