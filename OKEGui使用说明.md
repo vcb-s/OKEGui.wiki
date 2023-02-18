@@ -8,8 +8,8 @@
 
 OKEGui 每一批任务需要由技术总监准备 2 个文件：一个 vpy 脚本文件和一个 json 文件。这 2 个文件需要放在同一个文件夹内，通常建议放在蓝光的 BDMV 目录下。
 
-### vpy 脚本文件
-vpy 脚本文件指定了预处理方式。OKEGui 会读取 vpy 文件中几个固定的 tag：
+### 预处理脚本文件（vpy）
+OKEGui 会读取 vpy 文件中几个固定的 tag：
 
 * `#OKE:INPUTFILE` 必须存在，作用是指定输入文件。接下来一行必须是“变量 = 文件名”的格式。例如：
 ```python
@@ -39,6 +39,7 @@ core.max_cache_size = 8000 # will be replaced
 
 * `#OKE:PROJECTDIR` 可以不添加，可以用来获取 vpy 脚本文件所在的绝对路径，从而方便加载额外的脚本或滤镜。例如：
 ```python
+import sys
 import os
 
 #OKE:PROJECTDIR
@@ -60,8 +61,8 @@ src8.set_output(1)
 ```
 经过 `set_output(1)` 输出的 clip 会被用来和压制成品对比。
 
-### json 文件
-安装包里提供了若干样例 json 文件以供参考。json 文件里的项目有：
+### 项目配置文件（json 或 yaml）
+安装包里提供了若干样例 json 文件以供参考。以 json 为例，可以配置的项目有：
 * `Version`，目前可选 `2` 或 `3`。压制组内任务时必须设置为 `3`，此时会强制检查 VS 环境版本（即必须搭配移动版 VS 环境打包使用）。
 * `VSVersion`，指定移动版 VS 环境打包版本，例如 `2023H1`。
 * `ProjectName`，自行填写。
