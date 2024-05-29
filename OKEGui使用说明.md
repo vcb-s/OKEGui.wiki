@@ -1,14 +1,14 @@
-## 安装
+## 1. 安装
 
 1. OKEGui 需要 .NET 4.5。Windows 8 / Windows Server 2012 及以上自带；Windows 7 和 Windows Server 2008 需要[自行安装](https://www.microsoft.com/zh-cn/download/details.aspx?id=30653)。此外请注意，版本号为 1809 以及更早的 Windows 系统（包括 Windows Server 2019）有 DLL 加载不能超过 128 个的限制，可能无法支持完整的滤镜包，故不再推荐使用。
 2. OKEGui 自带的 qaac 工具依赖 Apple QuickTime。请确保你的机器正确安装了 64-bit iTunes 组件或者 [AppleApplicationSupport](https://github.com/vcb-s/OKEGui/releases/download/4.0/AppleApplicationSupport64.msi)。注：整套压制环境打包内已经包含所需 QuickTime 文件，无需另外安装。
 3. 下载最新 Release 的 zip 压缩包，解压到一个纯英文目录下。双击其中 OKEGui.exe 运行。首次运行时可能需要指定 VSPipe.exe 的位置（整套压制环境打包不需要），主界面窗口显示后，在下方的“空闲内存数”填写你可以分配给压制使用的内存大小。一般来说配合 VapourSynth R55 以上或 VapourSynth-Classic 使用时无需指定手动限制内存，可以直接在“空闲内存数”填 0。
 
-## 需要文件准备
+## 2. 需要文件准备
 
 OKEGui 每一批任务需要由技术总监准备 2 个文件：一个 vpy 脚本文件和一个 json 文件。这 2 个文件需要放在同一个文件夹内，通常建议放在蓝光的 BDMV 目录下。
 
-### 预处理脚本文件（vpy）
+### (1). 预处理脚本文件（vpy）
 OKEGui 会读取 vpy 文件中几个固定的 tag：
 
 * `#OKE:INPUTFILE` 必须存在，作用是指定输入文件。接下来一行必须是“变量 = 文件名”的格式。例如：
@@ -61,7 +61,7 @@ src8.set_output(1)
 ```
 经过 `set_output(1)` 输出的 clip 会被用来和压制成品对比。
 
-### 项目配置文件（json 或 yaml）
+### (2). 项目配置文件（json 或 yaml）
 安装包里提供了若干样例 json 文件以供参考。以 json 为例，可以配置的项目有：
 * `Version`，目前可选 `2` 或 `3`。压制组内任务时必须设置为 `3`，此时会强制检查 VS 环境版本（即必须搭配移动版 VS 环境打包使用）。
 * `VSVersion`，指定移动版 VS 环境打包版本，例如 `2023H1`。
@@ -97,7 +97,7 @@ src8.set_output(1)
 
 需要单独配置每一集的 `Config`，通过单独的 json 文件来指定（样例见附带 00001.m2ts.json）。
 
-## 载入并运行任务
+## 3. 载入并运行任务
 
 1. OKEGui 可以压制不同后缀名的源。除了 Blu-ray 原盘的 M2TS，还能以 MKV 等作为源文件。如果 Blu-ray 不是一集一个 M2TS 的，可以先通过 remux，封装出一集一个 MKV 文件来压制。
 2. OKEGui 会自动抽取 M2TS 对应的章节以及 MKV 内封的章节。如果需要对源章节做修改（如修正错误的章节时间或手动输入章节标题），请提前手动抽取章节文件，修改完毕后命名为与源文件同名的 txt，比如 00000.m2ts -> 00000.txt, EP01.mkv -> EP01.txt，并放到源文件同目录下。手动编辑的章节文件名也可以加上语言标签，例如 00000.jpn.txt，封装时会自动带上。
@@ -112,7 +112,7 @@ src8.set_output(1)
 9. 双击已完成的压制任务所在的行（“花屏检查”结果按钮除外），可以直接打开成品所在目录并高亮成品文件。
 10. 项目的 json 文件所在目录下会有一个名为 output 的目录，包含所有成品文件，如 MKV、MKA 和 MP4 等；如果花屏检查未通过，则该任务的 RPC 结果文件也将出现在 output 里。负责压制的组员需要将 output 内的文件整理上传，交给其他相关负责组员。
 
-## Gui界面使用指南
+## 4. Gui界面使用指南
 
 注意：本小节需要 OKE 版本 >= `9.0.0`，低版本缺少部分功能，并且某些按钮功能有问题。
 
@@ -198,7 +198,7 @@ src8.set_output(1)
 
     该功能已经弃用，建议直接填 0。
 
-## 常见错误检查
+## 5. 常见错误检查
 
 1. 如果在载入 json 文件之后，出现非常混乱的报错，通常是因为 json 文件有语法错误。
 2. 如果指定输入文件后，提示“添加多个输入文件请确保 VapourSynth 脚本使用 OKE 提供的模板。”，说明 vpy 文件里没有 `#OKE:INPUTFILE`。
