@@ -114,6 +114,8 @@ src8.set_output(1)
 
 ## 4. Gui界面使用指南
 
+<img src="https://raw.githubusercontent.com/vcb-s/guides/master/Basics/%5B11%5D%20OKEGui%E7%9A%84%E4%BD%BF%E7%94%A8/media/image05.png" />
+
 注意：本小节需要 OKE 版本 >= `9.0.0`，低版本缺少部分功能，并且某些按钮功能有问题。
 
 ### (1). OKE中相关概念解释
