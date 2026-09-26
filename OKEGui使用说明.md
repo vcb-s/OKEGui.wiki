@@ -2,7 +2,7 @@
 
 1. OKEGui 需要 .NET 4.5。Windows 8 / Windows Server 2012 及以上自带；Windows 7 和 Windows Server 2008 需要[自行安装](https://www.microsoft.com/zh-cn/download/details.aspx?id=30653)。此外请注意，版本号为 1809 以及更早的 Windows 系统（包括 Windows Server 2019）有 DLL 加载不能超过 128 个的限制，可能无法支持完整的滤镜包，故不再推荐使用。
 2. OKEGui 自带的 qaac 工具依赖 Apple QuickTime。请确保你的机器正确安装了 64-bit iTunes 组件或者 [AppleApplicationSupport](https://github.com/vcb-s/OKEGui/releases/download/4.0/AppleApplicationSupport64.msi)。注：整套压制环境打包内已经包含所需 QuickTime 文件，无需另外安装。
-3. 下载最新 Release 的 zip 压缩包，解压到一个纯英文目录下。双击其中 OKEGui.exe 运行。首次运行时可能需要指定 VSPipe.exe 的位置（整套压制环境打包不需要），主界面窗口显示后，在下方的“空闲内存数”填写你可以分配给压制使用的内存大小。一般来说配合 VapourSynth R55 以上或 VapourSynth-Classic 使用时无需指定手动限制内存，可以直接在“空闲内存数”填 0。
+3. 下载最新 Release 的 zip 压缩包，解压到一个纯英文目录下。双击其中 OKEGui.exe 运行。首次运行时可能需要指定 VSPipe.exe 的位置（整套压制环境打包不需要）。
 
 ## 2. 需要文件准备
 
@@ -19,7 +19,7 @@ src = core.lsmas.LWLibavSource(a)
 ```
 OKEGui 会在批量处理任务的时候，自动替换文件名以生成不同的脚本。
 
-* `#OKE:DEBUG` 可以不添加，作用是确保关闭 debug flag。例如：
+* `#OKE:DEBUG` 可选添加，作用是确保关闭 debug flag。例如：
 ```python
 #OKE:DEBUG
 debug = True # will be replaced as 'None'
@@ -30,14 +30,7 @@ else:
 ```
 OKEGui 会保证用于压制的脚本，debug flag 永远是 `None`（无论你判断 `if debug == True` 还是 `debug == 1/2/3`，都会正确执行 `else: res = mvf.Depth(res, depth=10)` 语句）。
 
-* `#OKE:MEMORY` 可以不添加，作用是让 OKEGui 根据主界面“空闲内存数”填写的数值来估算并设置一个合适的 VS 缓存最大值。例如：
-```python
-#OKE:MEMORY
-core.max_cache_size = 8000 # will be replaced
-```
-如前所述，现在我们一般是无需手动设置内存限制的，所以这个 tag 一般不需要。
-
-* `#OKE:PROJECTDIR` 可以不添加，可以用来获取 vpy 脚本文件所在的绝对路径，从而方便加载额外的脚本或滤镜。例如：
+* `#OKE:PROJECTDIR` 可选添加，可以用来获取 vpy 脚本文件所在的绝对路径，从而方便加载额外的脚本或滤镜。例如：
 ```python
 import sys
 import os
