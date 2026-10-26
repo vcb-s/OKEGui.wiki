@@ -64,7 +64,7 @@ src8.set_output(1)
 * `EncoderParam`，编码器参数。不需要写 `--y4m` 和 `--output`。
 * `ContainerFormat`，压制成品封装容器，可以是 `mp4` 或 `mkv`。
 * `AudioTracks` 是一个 json array。其中，json 适用的源文件包含几条音轨，这个 array 就必须有几个项目。OKEGui 会自动跳过空音轨或者重复音轨（适用于那些每个源 M2TS 文件都有双音轨，但只有部分包含评论音轨，其他则是重复音轨的 Blu-ray 原盘），但是你依旧需要给出每条音轨的参数：
-    * `OutputCodec`，可选 `flac`、`aac`、`ac3` 或 `dts`。其中 `ac3` 和 `dts` 只能作为抽取原盘相同编码音轨使用，不支持重编码为这些格式。
+    * `OutputCodec`，可选 `flac`、`aac`、`ac3`、`eac3` 或 `dts`。其中 `ac3`、`eac3` 和 `dts` 只能作为抽取原盘相同编码音轨使用，不支持重编码为这些格式。
     * `Bitrate`，使用 cvbr 模式编码 aac，当输出格式为 `aac` 时有效，可以指定目标码率。默认为 `192`（kbps）。
     * `Quality`，使用 tvbr 模式编码 aac，当输出格式为 `aac` 时有效，可以指定目标质量。该选项不能和 `Bitrate` 选项同时启用。没有指定两个编码模式中的任意一个时，默认将使用 cvbr 模式。
     * `Lossy`，标记是否强制有损重编码，可设置为 `true` 或 `false`。如果为 `true`，则当源音轨为有损编码格式时也仍可重编码为 AAC，否则会报错。
